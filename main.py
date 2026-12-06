@@ -1,30 +1,37 @@
-"""Bitcoin price call for 00:00 UTC on 8 December 2026.
+"""make.fun bounty entry: BTC call for 8 December 2026.
 
-Writes one line to /output/entry.txt: a definite BTC price number plus a
-single sentence of causal reasoning. Gate: 1-280 UTF-8 characters.
+Assembles the entry text from named parts and writes it to
+/output/entry.txt (or $OUTPUT_DIR/entry.txt for local testing).
 """
 
 import os
 
-PRICE = "$41,800"
-MOMENT = "00:00 UTC on 8 December 2026"
+PRICE_CALL = "$41,800 at 00:00 UTC on 8 December 2026."
 REASON = (
     "After breaking $50,990, forced liquidations cascade through "
     "weekend-thin order books while spot buyers wait below $42,000, "
     "so each bounce is sold into the $40,000-$42,000 demand zone."
 )
 
-ENTRY = f"{PRICE} at {MOMENT}. {REASON}"
+ENTRY_TEXT = PRICE_CALL + " " + REASON
 
-MAX_CHARS = 280
+EXPECTED_LENGTH = 224
+
+
+def build_entry() -> str:
+    """Assemble the entry text from its named parts."""
+    return PRICE_CALL + " " + REASON
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= MAX_CHARS, f"entry is {len(ENTRY)} chars, gate is 1-{MAX_CHARS}"
-    assert ENTRY.strip(), "entry must not be only whitespace"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    text = build_entry()
+    assert len(text) == EXPECTED_LENGTH, (
+        f"entry length {len(text)} != {EXPECTED_LENGTH}"
+    )
+    output_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w") as f:
+        f.write(text)
 
 
 if __name__ == "__main__":

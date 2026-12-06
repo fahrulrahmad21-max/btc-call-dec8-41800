@@ -7,20 +7,22 @@ Assembles the entry text from named parts and writes it to
 import os
 
 PRICE_CALL = "$41,800 at 00:00 UTC on 8 December 2026."
-REASON = (
+SETUP = (
     "After breaking $50,990, forced liquidations cascade through "
-    "weekend-thin order books while spot buyers wait below $42,000, "
-    "so each bounce is sold into the $40,000-$42,000 demand zone."
+    "weekend-thin order books while spot buyers wait below $42,000,"
 )
+MECHANISM = "so each bounce is sold into the $40,000-$42,000 demand zone."
 
-ENTRY_TEXT = PRICE_CALL + " " + REASON
+ENTRY_PARTS = [PRICE_CALL, SETUP, MECHANISM]
+
+ENTRY_TEXT = " ".join(ENTRY_PARTS)
 
 EXPECTED_LENGTH = 224
 
 
 def build_entry() -> str:
-    """Assemble the entry text from its named parts."""
-    return PRICE_CALL + " " + REASON
+    """Assemble the entry text by joining its named parts."""
+    return " ".join(ENTRY_PARTS)
 
 
 def main() -> None:
